@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  SAM template for deploying the Lambda layer only.
+
+Resources:
+  ConfigLayer:
+    Type: AWS::Serverless::LayerVersion
+    Properties:
+      LayerName: config-layer-demo
+      Description: Helper code to expose config via SSM at runtime.
+      ContentUri: .
+      CompatibleRuntimes:
+        - nodejs22.x
+
+  ConfigLayerArnParam:
+    Type: AWS::SSM::Parameter
+    Properties:
+      Name: /testus/config-layer/arn
+      Type: String
+      Value: !Ref ConfigLayer
+
+Outputs:
+  ConfigLayerArn:
+    Description: ARN of the deployed config layer.
+    Value: !Ref ConfigLayer
+

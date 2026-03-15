@@ -1,0 +1,27 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  SAM template for deploying the Lambda function only.
+
+Globals:
+  Function:
+    Runtime: nodejs22.x
+    Timeout: 10
+
+Resources:
+  HelloFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: hello-layer-demo
+      CodeUri: .
+      Handler: index.handler
+      Description: Simple Node.js 22 Lambda that logs a greeting and SSM param value.
+      Layers:
+        - !Sub '{{resolve:ssm:/testus/config-layer/arn}}'
+      Environment:
+        Variables:
+          SSM_PREFIX: /testus
+          SSM_CACHE_TTL_MS: '60000'
+      Policies:
+        - AWSLambdaBasicExecutionRole
+

@@ -1,0 +1,10 @@
+{
+  "name": "config-layer",
+  "version": "1.0.0",
+  "description": "Lambda layer that reads config from SSM at runtime",
+  "main": "config.js",
+  "dependencies": {
+    "@aws-sdk/client-ssm": "^3.614.0"
+  }
+}
+
