@@ -1,4 +1,4 @@
-const { getParam } = require('./configService');
+const { getParam } = require('/opt/nodejs/config');
 
 // Example: fetch one SSM parameter using the shared config service.
 // Full SSM name will be: <SSM_PREFIX from env>/<PARAM_NAME>
